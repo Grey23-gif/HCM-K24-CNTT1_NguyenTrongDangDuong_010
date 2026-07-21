@@ -1,6 +1,7 @@
 package com.banking.models.entities;
 
 import com.banking.models.constant.CustomerStatus;
+import com.banking.models.constant.KycStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -43,6 +44,11 @@ public class Customer {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private CustomerStatus status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "kyc_status", nullable = false, length = 20)
+    @Builder.Default
+    private KycStatus kycStatus = KycStatus.UNVERIFIED;
 
     private String role; // CUSTOMER,ADMIN...
 

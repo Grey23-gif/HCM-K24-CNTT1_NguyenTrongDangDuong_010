@@ -2,6 +2,7 @@ package com.banking.models.services;
 
 import com.banking.exceptions.BusinessException;
 import com.banking.models.constant.CustomerStatus;
+import com.banking.models.constant.KycStatus;
 import com.banking.models.dto.AuthRequest;
 import com.banking.models.dto.RegisterRequest;
 import com.banking.models.entities.Customer;
@@ -57,6 +58,7 @@ public class AuthService {
         customer.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
         customer.setRole("CUSTOMER"); // Default role
         customer.setStatus(CustomerStatus.ACTIVE);
+        customer.setKycStatus(KycStatus.UNVERIFIED);
         customer.setAddress(registerRequest.getAddress());
         customer.setPhoneNumber(registerRequest.getPhoneNumber());
         customer.setIdentityNumber(registerRequest.getIdentityNumber());
